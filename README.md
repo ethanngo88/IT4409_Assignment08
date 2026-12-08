@@ -57,7 +57,7 @@ Yêu cầu Node.js ≥ 20 và một cluster MongoDB Atlas.
 
 ### 2.1. MongoDB Atlas
 
-**Network Access → Add IP Address → `0.0.0.0/0`**. Render gói Free không có IP cố định.
+**Network Access → Add IP Address → `0.0.0.0/0`**. Atlas chỉ nhận kết nối từ IP trong danh sách. Cách đơn giản nhất để Render kết nối được là mở cho mọi IP. Cách chặt hơn: chỉ thêm các outbound IP mà Render liệt kê cho service.
 
 ### 2.2. Đẩy mã lên GitHub
 
