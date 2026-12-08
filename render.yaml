@@ -1,0 +1,21 @@
+# Render Blueprint cho Backend (https://render.com/docs/blueprint-spec)
+# Render Dashboard -> New -> Blueprint -> chọn repo này.
+services:
+  - type: web
+    name: it4409-rbac-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false # nhập tay khi tạo service (bí mật)
+      - key: JWT_SECRET
+        generateValue: true # Render tự sinh chuỗi ngẫu nhiên
+      - key: ACCESS_TOKEN_TTL
+        value: "3600"
+      - key: CORS_ORIGINS
+        value: https://ethanngo88.github.io # origin của GitHub Pages (không gồm /<ten-repo>)
