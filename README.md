@@ -65,17 +65,17 @@ Thư mục `rbac-app/` là gốc repository. Commit theo từng bước công vi
 
 ### 2.3. Backend trên Render
 
-1. Vào Render Dashboard → **New → Blueprint** → chọn repo.
+1. Mở https://render.com/deploy?repo=https://github.com/ethanngo88/IT4409_Assignment08 (hoặc Render Dashboard → **New → Blueprint** → chọn repo).
    - Render đọc `render.yaml`: `rootDir: backend`, build `npm ci`, start `node server.js`, Node 22.
 2. Nhập biến được hỏi: `MONGODB_URI` (chuỗi kết nối Atlas).
    - `CORS_ORIGINS` đã khai báo sẵn trong `render.yaml` (xem 2.5).
    - `JWT_SECRET` do Render tự sinh. `PORT` do Render tự cấp.
-3. Khi deploy xong, mở `https://it4409-rbac-api.onrender.com/api/v1/permissions`. Kết quả phải là `401 UNAUTHENTICATED` dạng JSON, nghĩa là server đã chạy.
+3. Khi deploy xong, mở `https://it4409-rbac-ethanngo88.onrender.com/api/v1/permissions`. Kết quả phải là `401 UNAUTHENTICATED` dạng JSON, nghĩa là server đã chạy.
 4. Seed dữ liệu lên Atlas bằng máy local: `npm run seed`, dùng đúng `MONGODB_URI` đó.
 
 ### 2.4. Frontend trên GitHub Pages
 
-1. `frontend/index.html` đã trỏ tới `https://it4409-rbac-api.onrender.com/api/v1`. Nếu đổi tên service trên Render, sửa dòng `API_BASE`.
+1. `frontend/index.html` đã trỏ tới `https://it4409-rbac-ethanngo88.onrender.com/api/v1`. Nếu đổi tên service trên Render, sửa dòng `API_BASE`.
 2. Trên GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Push lên nhánh `main`. Workflow `Deploy frontend to GitHub Pages` sẽ đưa trang lên https://ethanngo88.github.io/IT4409_Assignment08/.
 
@@ -92,7 +92,7 @@ Chỉ ghi origin: scheme + host, **không** có `/IT4409_Assignment08` và khôn
 ### 2.6. Postman trên bản online
 
 1. Import `postman/IT4409-Ex3-RBAC.postman_collection.json` và `postman/RBAC-online.postman_environment.json`.
-2. Environment đã đặt sẵn `baseUrl` = `https://it4409-rbac-api.onrender.com/api/v1`.
+2. Environment đã đặt sẵn `baseUrl` = `https://it4409-rbac-ethanngo88.onrender.com/api/v1`.
 3. Chạy **Collection Runner** trên toàn bộ collection, theo đúng thứ tự thư mục.
    - Collection tự đăng nhập bằng các tài khoản `gv.*`, tự tạo rồi dọn dữ liệu thử, nên chạy lại được nhiều lần.
    - Trên Render Free, request đầu tiên sau khi server ngủ có thể mất vài chục giây. Hãy gọi thử một request trước khi chạy.

@@ -2,7 +2,7 @@
 # Render Dashboard -> New -> Blueprint -> chọn repo này.
 services:
   - type: web
-    name: it4409-rbac-api
+    name: it4409-rbac-ethanngo88 # cũng là tên miền: https://it4409-rbac-ethanngo88.onrender.com
     runtime: node
     plan: free
     rootDir: backend
